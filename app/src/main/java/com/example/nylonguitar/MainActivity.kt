@@ -15,6 +15,7 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -105,7 +106,7 @@ class MainActivity : Activity() {
                 }
             }
         }
-        boardScroll.addView(fretboard, HorizontalScrollView.LayoutParams(-2, -1))
+        boardScroll.addView(fretboard, FrameLayout.LayoutParams(-2, -1))
         page.addView(boardScroll, LinearLayout.LayoutParams(-1, dp(354)))
         addGap(page, 13)
 
