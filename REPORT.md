@@ -77,7 +77,7 @@ JAVA_HOME=/tmp/tools/jdk ANDROID_HOME=/tmp/tools/sdk ./gradlew :app:testDebugUni
 
 - نصب و اجرای APK روی گوشی/شبیه‌ساز انجام نشد؛ این محیط KVM/دستگاه اندروید ندارد. بنابراین رفتار بصری صفحه‌ها، پخش واقعی TTS، OCR با دوربین و اعلان یادآوری روی دستگاه **دیده نشده‌اند**.
 - تست instrumentation (`connectedAndroidTest`) اجرا نشد؛ تست‌های UI موجود با Robolectric روی JVM اجرا شدند.
-- در این محیط امکان تست واقعی GitHub Actions نبود؛ فایل workflow نوشته شد اما تا push و اجرای اولین workflow تأیید نشده است.
+- GitHub Actions با موفقیت اجرا شد: [run 47552000117](https://github.com/alieyalie9-star/Hk/actions/runs/47552000117) روی commit `27c9126`؛ همه‌ی stepها از جمله تست‌ها، ساخت APK و آپلود artifact موفق بودند.
 
 ## ۴. داده و مجوز
 
@@ -95,4 +95,4 @@ JAVA_HOME=/tmp/tools/jdk ANDROID_HOME=/tmp/tools/sdk ./gradlew :app:testDebugUni
 4. **APK دیباگ** است؛ برای انتشار به کلید release و تنظیم signingConfig نیاز است.
 5. **OCR** فقط لاتین است (مدل bundled لاتین ML Kit).
 6. **دستیار** مدل زبانی نیست؛ پاسخ‌های قالبی مبتنی بر دیکشنری است.
-7. تست GitHub Actions پس از push باید یک‌بار در تب Actions بررسی شود.
+7. CI در commit `27c9126` موفق بود. APK در artifact با نام `wordpath-debug-apk` قابل دانلود است. (GitHub برای فایل ۸۸ مگابایتی APK هشدار «بزرگ‌تر از ۵۰ مگابایت» می‌دهد، اما فایل پذیرفته و push شد.)
