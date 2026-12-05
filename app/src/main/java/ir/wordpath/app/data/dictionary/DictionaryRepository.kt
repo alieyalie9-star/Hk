@@ -177,13 +177,18 @@ class DictionaryRepository(private val context: Context) {
             if (query.isEmpty()) return@withContext emptyList()
             val database = db()
             val rows = mutableListOf<WordSuggestion>()
+            // Escape LIKE wildcards so typing "_" or "%" searches for that character.
+            val escaped = query
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_")
             database.rawQuery(
                 "SELECT word, GROUP_CONCAT(DISTINCT pos) AS poss, MAX(ipa_us) AS ipa, " +
                     "MIN(freq_rank) AS rank, MIN(id) AS first_id FROM entries " +
-                    "WHERE word LIKE ? GROUP BY word " +
+                    "WHERE word LIKE ? ESCAPE '\\' GROUP BY word " +
                     "ORDER BY CASE WHEN MIN(freq_rank) IS NULL THEN 1 ELSE 0 END, " +
                     "MIN(freq_rank), word LIMIT ?",
-                arrayOf(query.replace("%", "\\%") + "%", limit.toString()),
+                arrayOf("$escaped%", limit.toString()),
             ).use { cursor ->
                 while (cursor.moveToNext()) {
                     rows += WordSuggestion(
@@ -213,7 +218,7 @@ class DictionaryRepository(private val context: Context) {
     suspend fun wordOfTheDay(daySeed: Long = System.currentTimeMillis()): WordDetails? =
         withContext(Dispatchers.IO) {
             val database = db()
-            val calendar = Calendar.getInstance()
+            val calendar = Calendar.getInstance().apply { timeInMillis = daySeed }
             val dayOfYear = calendar.get(Calendar.DAY_OF_YEAR).toLong()
             val offset = ((dayOfYear * 17 + calendar.get(Calendar.YEAR)) % 1800).toInt()
             var word: String? = null
@@ -259,17 +264,24 @@ class DictionaryRepository(private val context: Context) {
 
     suspend fun examplesContaining(word: String, limit: Int = 20): List<DictionaryExample> =
         withContext(Dispatchers.IO) {
+            val needle = word.trim()
+            if (needle.isEmpty()) return@withContext emptyList()
+            // Match whole words only: a plain "% word %" misses sentence starts,
+            // ends and punctuation.
+            val boundary = Regex("(?i)(?<![A-Za-z])${Regex.escape(needle)}(?![A-Za-z])")
             val result = mutableListOf<DictionaryExample>()
             db().rawQuery(
                 "SELECT entry_id, sense_id, en, fa, source FROM examples " +
                     "WHERE en LIKE ? ORDER BY LENGTH(en) LIMIT ?",
-                arrayOf("% $word %", limit.toString()),
+                arrayOf("%$needle%", (limit * 6).toString()),
             ).use { cursor ->
-                while (cursor.moveToNext()) {
+                while (cursor.moveToNext() && result.size < limit) {
+                    val english = cursor.getString(2)
+                    if (!boundary.containsMatchIn(english)) continue
                     result += DictionaryExample(
                         entryId = cursor.getLong(0),
                         senseId = if (cursor.isNull(1)) null else cursor.getLong(1),
-                        en = cursor.getString(2),
+                        en = english,
                         fa = if (cursor.isNull(3)) null else cursor.getString(3),
                         source = cursor.getString(4),
                     )

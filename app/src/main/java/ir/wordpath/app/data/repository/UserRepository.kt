@@ -39,7 +39,6 @@ data class HomeSnapshot(
     val addedToday: Int = 0,
     val reviewedToday: Int = 0,
     val dailyGoal: Int = 10,
-    val streak: Int = 0,
 )
 
 data class ProgressSnapshot(
@@ -103,7 +102,6 @@ class UserRepository(
             addedToday = addedToday,
             reviewedToday = today?.reviewed ?: 0,
             dailyGoal = prefs.dailyGoal,
-            streak = 0,
         )
     }
 

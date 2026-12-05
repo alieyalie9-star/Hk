@@ -6,7 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -46,7 +46,7 @@ private data class Tab(
 
 private val tabs = listOf(
     Tab("home", "خانه", Icons.Rounded.Home),
-    Tab("words", "لغت‌نامه من", Icons.Rounded.MenuBook),
+    Tab("words", "لغت‌نامه من", Icons.AutoMirrored.Rounded.MenuBook),
     Tab("practice", "تمرین", Icons.Rounded.School),
     Tab("progress", "پیشرفت", Icons.Rounded.Insights),
     Tab("assistant", "دستیار", Icons.Rounded.AutoAwesome),

@@ -19,7 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarBorder
@@ -146,7 +146,7 @@ fun MyWordsScreen(
             }
             if (words.isEmpty()) {
                 EmptyState(
-                    icon = Icons.Rounded.MenuBook,
+                    icon = Icons.AutoMirrored.Rounded.MenuBook,
                     title = "هنوز کلمه‌ای اینجا نیست",
                     body = "اولین کلمه‌ات را اضافه کن. می‌توانی کلمه را تایپ کنی، بچسبانی یا از منوی Share گوشی به WordPath بفرستی.",
                     actionLabel = "افزودن کلمه",

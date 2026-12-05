@@ -24,7 +24,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.School
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -274,7 +274,7 @@ private fun QuestionScreen(
                 if (question.type == ExerciseType.LISTENING) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         OutlinedButton(onClick = { viewModel.speak(question.word) }) {
-                            Icon(Icons.Rounded.VolumeUp, contentDescription = null)
+                            Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
                             Text("پخش تلفظ")
                         }

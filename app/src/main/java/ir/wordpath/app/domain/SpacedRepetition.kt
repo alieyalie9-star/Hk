@@ -1,5 +1,9 @@
 package ir.wordpath.app.domain
 
+import java.time.Instant
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
+
 enum class LearningStatus(val persisted: String, val labelFa: String) {
     NEW("NEW", "جدید"),
     LEARNING("LEARNING", "در حال یادگیری"),
@@ -76,10 +80,16 @@ object SpacedRepetition {
         else -> 1
     }
 
+    /** Uses calendar days, so a review due in two hours still reads "today". */
     fun dueLabel(dueAt: Long, now: Long = System.currentTimeMillis()): String {
-        val diff = dueAt - now
-        if (diff <= 0) return "امروز"
-        val days = (diff / DAY_MS).toInt() + 1
-        return "تا $days روز دیگر"
+        if (dueAt <= now) return "امروز"
+        val dueDay = Instant.ofEpochMilli(dueAt).atZone(ZoneId.systemDefault()).toLocalDate()
+        val today = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate()
+        val days = ChronoUnit.DAYS.between(today, dueDay)
+        return when {
+            days <= 0L -> "امروز"
+            days == 1L -> "فردا"
+            else -> "تا $days روز دیگر"
+        }
     }
 }

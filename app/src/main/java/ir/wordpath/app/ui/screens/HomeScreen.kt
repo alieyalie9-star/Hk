@@ -21,7 +21,7 @@ import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EventAvailable
-import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Today
 import androidx.compose.material3.Button
@@ -169,7 +169,7 @@ fun HomeScreen(
                 StatTile(
                     label = "کل کلمات",
                     value = toPersianDigits(snapshot.total.toString()),
-                    icon = Icons.Rounded.MenuBook,
+                    icon = Icons.AutoMirrored.Rounded.MenuBook,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
