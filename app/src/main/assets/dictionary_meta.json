@@ -1,0 +1,14 @@
+{
+  "built": "2026-12-05",
+  "entries": 31997,
+  "senses": 74860,
+  "examples": 72000,
+  "translations": 62964,
+  "sources": [
+    "English Wiktionary, CC BY-SA 4.0 (via kaikki.org)",
+    "Persian translations from Wiktionary, CC BY-SA 4.0 (via hudaiapa88/dict)",
+    "CMUdict, BSD-style (US IPA fallback)",
+    "FrequencyWords, MIT (ordering only)"
+  ],
+  "note": "Only entries with an existing Persian translation are included. No machine translation and no invented fields."
+}
